@@ -1,0 +1,59 @@
+# Template config for anonymous release.
+# Fill in model.api_base/API key through environment variables before running.
+
+task: pst  # pst or relish
+
+policy:
+  name: seed_policy
+  # Initial rubrics/seed policies are intentionally not included in this release.
+  # Provide your own local seed policy file following configs/seeds/seed_policy_template.yaml.
+  seed_policy: configs/seeds/seed_policy_template.yaml
+
+model:
+  name: your-model-name
+  api_base_env: API_BASE
+  api_key_env: API_KEY
+  temperature: 0.2
+  max_tokens: 3072
+  timeout: 60
+
+execution:
+  max_workers: 2
+  max_retries: 2
+  retry_delay: 1.0
+
+data:
+  dataset_path: data/literature_trace_dataset.json
+  feedback_split: train
+  selection_split: test
+  feedback_pool_samples: 40
+  selection_pool_samples: 40
+  feedback_sample_min: 10
+  feedback_sample_max: 10
+  selection_samples_per_round: 20
+  max_refs_per_sample: null
+  seed: 42
+
+search:
+  max_rounds: 3
+  survivor_count: 3
+  initial_policy_count: 1
+  edit_bundles_per_policy: 2
+  max_actions_per_bundle: 3
+  objective_weights:
+    map: 1.0
+    ndcg@10: 0.6
+    mrr: 0.2
+    f1: 0.15
+
+feedback:
+  max_error_cases: 6
+  max_success_cases: 2
+  max_text_chars: 900
+  include_raw_response: false
+
+evaluation:
+  threshold: 0.95
+  final_selection_pool_eval: true
+  final_top_k: 2
+  final_candidate_source: round_bests

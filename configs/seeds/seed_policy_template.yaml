@@ -1,0 +1,25 @@
+# Seed policy template only. Replace placeholders with your own initial rubric.
+name: seed_policy
+source: pst
+system_prompt: "You are an expert reviewer for literature relationship assessment."
+task_definition: "TODO: describe the task and scoring target."
+scoring_dimensions: []
+score_rubrics:
+  "2":
+    - id: rubric_2_001
+      text: "TODO: condition for the highest score."
+  "1":
+    - id: rubric_1_001
+      text: "TODO: condition for the middle score."
+  "0":
+    - id: rubric_0_001
+      text: "TODO: condition for the lowest score."
+necessary_conditions: {}
+decision_guidance: []
+examples: []
+human_guidance: []
+output_format: "Scores: [score1, score2, score3, ...]"
+score_pattern: 'Scores:\s*\[([\d,\s]+)\]'
+score_range: [0, 2]
+metadata:
+  note: "Template only; replace before running experiments."
